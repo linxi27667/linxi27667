@@ -2,13 +2,26 @@
 
 **Embedded Software & AIoT Systems Engineer** · `STM32 / ESP32 / MSPM0` · `FreeRTOS` · `4-Layer Industrial PCB` · `AI-Native Engineering`
 
-专注 **MCU/RTOS 工业控制与 AIoT 智能硬件**，具备从 **原理图/四层工业 PCB 硬件协同 → 裸机/FreeRTOS 固件 → 4G/MQTT 云端 → Android 跨端 App** 的全链路独立交付能力；同时自研开源 **`agent-*` 软硬件与跨端自动化五件套**，并维护 **Obsidian 人机共读工程知识库**，把芯片手册约束、EMC 降额、寄存器真值、PCB 八门禁与自动化验收固化为机器可执行规范。
+专注 **MCU/RTOS 工业控制与 AIoT 智能硬件**，具备从 **原理图/四层工业 PCB 硬件协同 → 裸机/FreeRTOS 固件 → 4G/MQTT 云端 → Android 跨端 App** 的全链路独立交付能力；同时自研开源 **`agent-*` 软硬件与跨端工程自动化七件套**，并维护 **Obsidian 人机共读工程知识库**，把芯片手册约束、EMC 降额、寄存器真值、PCB 八门禁与自动化验收固化为机器可执行规范。
 
 - 📍 **Location**: Guangzhou, China
 - 🎓 **Education**: B.Eng. in Internet of Things Engineering, Guangzhou College of Commerce (Class of 2027)
 - 🏆 **Awards**: 全国大学生嵌入式芯片与系统设计竞赛 **全国二等奖**（队长）、传智杯 AIoT **全国三等奖**（队长）、蓝桥杯嵌入式省三等 **7 项国/省奖**
 - 🧭 **Leadership**: 多次国/省赛队长 · 企业 **4 人技术/数字化小组组长** 实践（任务拆解、排期看板与发版/数据变更门禁）
 - 📫 **Contact**: `3081795804@qq.com`
+
+---
+
+## 📂 Repository Directory（按文件夹分类导航）
+
+> 所有公开仓库已统一挂载 `cat-*` 主题标签，早期单模块实验已归档折叠，点击分类即可按“文件夹”视图筛选全部同类项目：
+
+| Directory | Topic Filter | Focus | Representative Repos |
+| :--- | :--- | :--- | :--- |
+| **`01-Agent/`** | [`topic:cat-agent`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-agent&type=repositories) | AI-Native 工程自动化与跨端底座 | `agent-eda-flow` · `agent-mcu-flow` · `agent-solidworks-flow` · `agent-browser-bridge` · `agent-mobile-auto` · `agent-desktop` · `agent-motion-video` |
+| **`02-Embedded/`** | [`topic:cat-embedded`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-embedded&type=repositories) | MCU / RTOS / AIoT 完整系统 | `xiaozhi_p4` · `garden` · `esp_mosicrokey` · `Mspm0_Track_Car` · `Mcu_Bsp_Toolkit` |
+| **`03-Tools/`** | [`topic:cat-tools`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-tools&type=repositories) | 嵌入式调试上位机与桌面效率工具 | `Pyqt_Rtt_Viewer` · `LexiGlass` |
+| **`04-Lab-Demo/`** | [`topic:cat-lab`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-lab&type=repositories) | 早期实验、UI 模拟器与单模块归档（Archived） | `Esp32p4_Lvgl_Demo` · `Lvgl_Smarthome_Sim` · `Stm32g431_Freertos_Lab` 等 10 仓 |
 
 ---
 
@@ -19,35 +32,41 @@
 | **MCU & RTOS** | `C / C++` · `STM32F407 / F103 / G431 / H743` · `ESP32-P4 / S3 / C6` · `MSPM0` · `CH32V (RISC-V)` · `FreeRTOS` · `BSP-APP-TASK` 三层解耦架构 · 非阻塞状态机 · `ELF32` 栈水位门禁 |
 | **Hardware, Schematic & EMC** | `EasyEDA Pro (嘉立创 EDA)` · 四层工业控制板 PCB（`160×120 mm` / `454` 器件 / 双轮 `0-DRC` 定版） · `24V` 三级浪涌防护（PPTC/MOV/TVS） · 光耦输入 / P-MOS 高边电磁阀 / 220VAC 继电器爬电隔离 · RS485/CAN 接口防护 · `50Ω` 零残桩射频微带线 · 示波器 / J-Link / RTT / 贴片焊接返修 |
 | **Bus, Protocol & GUI** | `UART+DMA+RingBuffer` · `RS485 / RMII Ethernet / NFC (PN532)` · `SPI / I2C / I2S / SDIO` · `MQTT (QoS1 幂等 / 二进制帧)` · `4G Cat.1/GNSS` · 自定义 `CRC16` 主从帧 · `LVGL 9` · `MIPI-DSI/CSI` |
-| **Cloud, App & AI-Native** | `Vue/H5 + Capacitor (Android Java 原生插件)` · `Node.js` · `ASP.NET Core` · `SQL Server / SQLite` · **开源 `agent-*` 五件套** · **Obsidian 工程知识库（257 篇系统知识 / 26 份规则 / 30 个 Skills）** · `MCP Server` |
+| **Cloud, App & AI-Native** | `Vue/H5 + Capacitor (Android Java 原生插件)` · `Node.js` · `ASP.NET Core` · `SQL Server / SQLite` · **开源 `agent-*` 七件套** · **Obsidian 工程知识库（257+ 篇系统知识 / 26+ 份规则 / 30 个 Skills）** · `MCP Server` |
 
 ---
 
-## 🛠️ `agent-*` AI-Native Hardware & Cross-Surface Suite（自研开源自动化五件套）
+## 🛠️ `agent-*` AI-Native Engineering Suite（自研开源自动化七件套）
 
-> 打通 **硬件原理图与四层 PCB 审图 → 单片机寄存器与 HIL 闭环 → Web / 桌面 / 移动真机** 的全栈确定性 Agent 执行底座（零运行时冗余依赖，均原生支持 CLI 与 MCP）：
+> 打通 **硬件原理图与四层 PCB 签核 → 机械结构 CAD/DFM → 单片机寄存器与 HIL 闭环 → Web / 桌面 / 移动真机 → 代码驱动演示视频** 的全栈确定性 Agent 执行底座（均原生支持 CLI 与 MCP）：
 
 ```mermaid
 flowchart LR
-    EDA["agent-eda-flow v0.2<br/>.eprj3 · 13 EMC Blocks<br/>8-Gate PCB Audit SVG"]
+    EDA["agent-eda-flow v0.8<br/>.eprj3 · SI/PI · 6-Gate EMC<br/>33-Tool MCP"]
+    CAD["agent-solidworks-flow<br/>SolidWorks 2020-2026<br/>STEP/DXF · DFM · 24 MCP"]
     MCU["agent-mcu-flow v0.2<br/>STM32 / ESP32 / MSPM0<br/>SVD · ELF32 Stack · HIL"]
     WEB["agent-browser-bridge<br/>v0.8 · CDP · @ref Lease"]
     MOB["agent-mobile-auto<br/>v0.3 · u2 / WDA · SoM"]
     WIN["agent-desktop<br/>Rust Windows UIA"]
+    VID["agent-motion-video<br/>30/60fps Canvas<br/>TTS & BGM Sync"]
 
     EDA -->|"hardware_spec.json<br/>C11 board_pins.h"| MCU
+    EDA <-->|"Enclosure / Mounting"| CAD
     MCU -->|"Cloud / Web E2E"| WEB
     MCU -->|"Companion App"| MOB
     WEB <-->|"Unified CLI & MCP"| WIN
+    WEB -->|"Demo Capture"| VID
 ```
 
 | Repository | Layer | Key Capabilities & Verified Metrics |
 | :--- | :--- | :--- |
-| **[agent-eda-flow](https://github.com/linxi27667/agent-eda-flow)** | `Hardware EDA & EMC` | **嘉立创 EDA 原理图与四层板工程引擎**（`v0.2.0`）｜原生 `.eprj3` 纯文本主力格式（兼容 `.epro2/.enet`）、五表硬件冻结、**13 个国标 EMC 工业电路积木块**、免导出网表直出 `hardware_spec.json` + C11 `board_pins.h`、**0.6s 离线 8 门禁 PCB 红圈批注 SVG 体检**（**11 工具 MCP**） |
+| **[agent-eda-flow](https://github.com/linxi27667/agent-eda-flow)** | `Hardware EDA & EMC` | **嘉立创 EDA 专业版全栈硬件工程引擎**（`v0.8.0`）｜原生 `.eprj3` 零依赖引擎、17 套叠层 SI/PI、约束自动布局布线（100 分 DRC）、Gerber/BOM/CPL 四源物理签核（24 变异体 100% 召回）、六重 EMC 门禁、显微接触表与 **33 工具 MCP** |
 | **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** | `MCU Firmware & HIL` | **跨芯片单片机全流程与 HIL 平台**（`v0.2.0`）｜`targets/` 多芯片插件（`STM32 / ESP32 / MSPM0 / CH32V`）、CubeMX 事务回滚、零依赖 `CMSIS-SVD` + `CPUID`/ESP32 崩溃解码、`ELF32` 栈水位门禁、纯 C11 零堆状态机主机单测与带安全锁 HIL（**17 CLI / 16 MCP / 56 单测 & 5-Job CI 全绿**） |
+| **[agent-solidworks-flow](https://github.com/linxi27667/agent-solidworks-flow)** | `CAD & Mechanical DFM` | **SolidWorks 2020-2026 统一 AI Agent 平台**｜STA COM 工作线程与弹窗守卫、无假成功校验回滚、闭环 OLE 索引、无头 STEP/DXF 审计去重、参数化机械积木块、DFM 规则与 **24 工具零依赖 MCP** |
 | **[agent-browser-bridge](https://github.com/linxi27667/agent-browser-bridge)** | `Browser & Desktop CDP` | **跨浏览器与桌面统一自动化底座**（`v0.8.0`）｜专用 Profile 身份校验、混合 `@ref` 语义快照、多 Agent 标签租约防冲突与增量 Diff（**132 项单测通过**） |
 | **[agent-mobile-auto](https://github.com/linxi27667/agent-mobile-auto)** | `Android & iOS Device` | **跨平台移动真机自动化底座**（`v0.3.0`）｜Android `u2/ADB` + iOS `WDA/pmd3`、L1/L2 紧凑快照、SoM 视觉标注、`ego-lite` 语义定位、Code-First `exec` 与热连接 Daemon（**17 工具 MCP**） |
 | **[agent-desktop](https://github.com/linxi27667/agent-desktop)** | `Windows Native UIA` | **Rust 原生受控 Windows 桌面自动化引擎**｜原生 UIA 读写分离、非阻塞窗口恢复与单进程原子批量执行（**245 项集成测试通过**） |
+| **[agent-motion-video](https://github.com/linxi27667/agent-motion-video)** | `Deterministic Video` | **代码驱动 30/60fps 产品演示视频引擎**｜HTML5 Canvas + Headless Chromium/Edge 确定性渲染、播音级 TTS 节奏控制与节拍同步 BGM 自动闪避 |
 
 ---
 
@@ -70,19 +89,19 @@ flowchart LR
 - **跨端工业移动 App（Android）**：Vue/H5 + Capacitor + Java 原生自动升级插件 + 多仓实时库存镜像与手写电子签收双轨回写 ERP。
 
 <details>
-<summary>📦 <b>Early Labs, UI Simulators & Single-Module Demos（点击展开 10 个早期实验与课程归档仓库）</b></summary>
+<summary>📦 <b>04-Lab-Demo · Early Labs, UI Simulators & Single-Module Demos（点击展开 10 个已归档实验仓库）</b></summary>
 <br>
 
 | Repository | Type | Notes |
 | :--- | :--- | :--- |
-| [Esp32p4_Lvgl_Demo](https://github.com/linxi27667/Esp32p4_Lvgl_Demo) | `Demo` | ESP32-P4 MIPI-DSI LVGL v9 触控界面移植与显示演示 |
-| [Lvgl_Smarthome_Sim](https://github.com/linxi27667/Lvgl_Smarthome_Sim) | `Simulator` | LVGL v9 智能家居 UI 桌面无板级模拟器 |
-| [Esp32_Yinling_Care](https://github.com/linxi27667/Esp32_Yinling_Care) | `Lab / Demo` | 小智 AI + MCP + ESP-NOW 智慧养老多节点通信实验 |
-| [Esp32s3_Vision_Yolo](https://github.com/linxi27667/Esp32s3_Vision_Yolo) / [Esp32s3_Vision_Assist](https://github.com/linxi27667/Esp32s3_Vision_Assist) | `Lab / Demo` | ESP32-S3 双核边缘视觉检测、大分区 YOLO 模型推理与 Web 实时图传实验 |
-| [esp32s31-linux-lab](https://github.com/linxi27667/esp32s31-linux-lab) | `Lab` | ESP32-S31 核心板嵌入式 Linux 以太网与 SSH Bring-up 记录 |
-| [Stm32g431_Freertos_Lab](https://github.com/linxi27667/Stm32g431_Freertos_Lab) / [Esp32s3_Contest_Lab](https://github.com/linxi27667/Esp32s3_Contest_Lab) | `Lab` | 串口 `IDLE+DMA+RingBuffer` 通信范式与 `HAL/APP/Task` 三层竞赛模板 |
-| [Mspm0_Line_Follower](https://github.com/linxi27667/Mspm0_Line_Follower) | `Lab / Demo` | MSPM0G3507 早期单模块循迹实验固件（完整双环版见 `Mspm0_Track_Car`） |
-| [Cinnamoroll_Desk](https://github.com/linxi27667/Cinnamoroll_Desk) | `Demo` | 基于 RustDesk 客户端二次开发的主题定制远程桌面练习 |
+| [Esp32p4_Lvgl_Demo](https://github.com/linxi27667/Esp32p4_Lvgl_Demo) | `Demo · Archived` | ESP32-P4 MIPI-DSI LVGL v9 触控界面移植与显示演示 |
+| [Lvgl_Smarthome_Sim](https://github.com/linxi27667/Lvgl_Smarthome_Sim) | `Simulator · Archived` | LVGL v9 智能家居 UI 桌面无板级模拟器 |
+| [Esp32_Yinling_Care](https://github.com/linxi27667/Esp32_Yinling_Care) | `Lab / Demo · Archived` | 小智 AI + MCP + ESP-NOW 智慧养老多节点通信实验 |
+| [Esp32s3_Vision_Yolo](https://github.com/linxi27667/Esp32s3_Vision_Yolo) / [Esp32s3_Vision_Assist](https://github.com/linxi27667/Esp32s3_Vision_Assist) | `Lab / Demo · Archived` | ESP32-S3 双核边缘视觉检测、大分区 YOLO 模型推理与 Web 实时图传实验 |
+| [esp32s31-linux-lab](https://github.com/linxi27667/esp32s31-linux-lab) | `Lab · Archived` | ESP32-S31 核心板嵌入式 Linux 以太网与 SSH Bring-up 记录 |
+| [Stm32g431_Freertos_Lab](https://github.com/linxi27667/Stm32g431_Freertos_Lab) / [Esp32s3_Contest_Lab](https://github.com/linxi27667/Esp32s3_Contest_Lab) | `Lab · Archived` | 串口 `IDLE+DMA+RingBuffer` 通信范式与 `HAL/APP/Task` 三层竞赛模板 |
+| [Mspm0_Line_Follower](https://github.com/linxi27667/Mspm0_Line_Follower) | `Lab / Demo · Archived` | MSPM0G3507 早期单模块循迹实验固件（完整双环版见 `Mspm0_Track_Car`） |
+| [Cinnamoroll_Desk](https://github.com/linxi27667/Cinnamoroll_Desk) | `Demo · Archived` | 基于 RustDesk 客户端二次开发的主题定制远程桌面练习 |
 
 </details>
 
@@ -92,4 +111,4 @@ flowchart LR
 
 > **AI 是杠杆，架构边界与确定性验收才是护城河。**
 >
-> 日常研发维护一套 **Obsidian 人机共读工程知识库**（**257** 篇六大领域系统知识 + 原厂芯片手册与整板逐颗原理图精讲 + **26** 份硬约束工程规则）及 **30 个分类维护的可执行 Agent Skills**（含 11 个嵌入式软硬件专项 Skill），将「五表硬件冻结 → `BSP-APP-TASK` 三层解耦 → ISR/栈水位边界 → `.eprj3` 网表真值与 PCB 八门禁 → HIL 实机验收」固化为机器可读约束——让 AI 懂工程规范，让自己聚焦系统架构与软硬闭环。
+> 日常研发维护一套 **Obsidian 人机共读工程知识库**（**257+** 篇六大领域系统知识 + 原厂芯片手册与整板逐颗原理图精讲 + **26+** 份硬约束工程规则）及 **30 个分类维护的可执行 Agent Skills**（含 11 个嵌入式软硬件专项 Skill），将「五表硬件冻结 → `BSP-APP-TASK` 三层解耦 → ISR/栈水位边界 → `.eprj3` 网表真值与 PCB 八门禁 → HIL 实机验收」固化为机器可读约束——让 AI 懂工程规范，让自己聚焦系统架构与软硬闭环。
