@@ -43,11 +43,11 @@
 ```mermaid
 flowchart LR
     EDA["agent-eda-flow v3.10.0<br/>.eprj3 · LVS/SPICE · 50 CLI / 53 MCP"]
-    CAD["agent-solidworks-flow v0.2.0<br/>SolidWorks · EDA Bridge · 27 MCP"]
-    MCU["agent-mcu-flow v0.3.0<br/>Pin Contract · Dual-Build · 21 CLI / 20 MCP"]
-    WEB["agent-browser-bridge v0.10.0<br/>Edge/Chrome CDP · Desktop UIA"]
+    CAD["agent-solidworks-flow v0.3.0<br/>SolidWorks · EDA Bridge · SheetMetal · 30 MCP"]
+    MCU["agent-mcu-flow v0.4.0<br/>Pin Contract · FreeRTOS/RTT · 23 CLI / 22 MCP"]
+    WEB["agent-browser-bridge v0.10.1<br/>Edge/Chrome CDP · Desktop UIA"]
     WX["agent-wechat-flow v3.0.1<br/>WAL/FTS Read-Only · wx/wecom/im"]
-    MOB["agent-mobile-auto v0.3.0<br/>u2/WDA · Scrcpy Socket · 17 MCP"]
+    MOB["agent-mobile-auto v0.4.0<br/>Assertions · Logcat · 20 MCP"]
     WIN["agent-desktop<br/>Windows UIA Batch Fork"]
     VID["agent-motion-video v1.3.0<br/>30/60fps Canvas · TTS & BGM"]
 
@@ -63,11 +63,11 @@ flowchart LR
 | Repository | Release & Stack | Key Capabilities & Verified Metrics |
 | :--- | :--- | :--- |
 | **[agent-eda-flow](https://github.com/linxi27667/agent-eda-flow)** | [`v3.10.0`](https://github.com/linxi27667/agent-eda-flow/releases/tag/v3.10.0) · `Hardware EDA & EMC` | **嘉立创 EDA 专业版全栈硬件工程引擎**｜原生 `.eprj3` 引擎、4L/6L 全链路签核、RS-274X 独立实铜 LVS、受控 `ngspice` 仿真、`BOARD_PINS_SPEC_SHA256` 双向引脚契约、`export_mechanical_envelope()`、专业版伴生 `.eext` 与 **50 CLI / 53 工具 MCP** |
-| **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** | [`v0.3.0`](https://github.com/linxi27667/agent-mcu-flow/releases/tag/v0.3.0) · `MCU Firmware & HIL` | **跨芯片单片机全流程与 HIL 平台**｜双向 `pin-audit` 防漂移、`build-sync`、`repo-hygiene`、`.ioc` DMA/FreeRTOS 审计、GNU/Keil `.map` DMA SRAM 门禁、`stm32-cubemx-dual` 脚手架与纯 C11 状态机单测（**21 CLI / 20 MCP / `66/66` pytest & 5-Job CI 全绿**） |
-| **[agent-solidworks-flow](https://github.com/linxi27667/agent-solidworks-flow)** | [`v0.2.0`](https://github.com/linxi27667/agent-solidworks-flow/releases/tag/v0.2.0) · `CAD & Mechanical DFM` | **SolidWorks 2020–2026 & EDA 机电协同平台**｜`eda_bridge`（PCB 包络直接编译外壳/VBA/CadQuery/DXF）、工艺感知 DFM（钣金折弯孔距/CNC/3D 打印/M2–M16）、离线 STEP 干涉间隙 & BOM 一致性审计、10 类工业积木与 **27 工具 MCP**（**`22/22` pytest & 双平台 CI**） |
-| **[agent-browser-bridge](https://github.com/linxi27667/agent-browser-bridge)** | [`v0.10.0`](https://github.com/linxi27667/agent-browser-bridge/releases/tag/v0.10.0) · `Browser & Desktop CDP` | **跨浏览器与桌面统一自动化底座**｜Edge/Chrome 专用 Profile 桥接、单端口多标签并发、`agent.cjs` 统一入口、Windows 桌面 UIA/托盘唤醒、`14ms` 光标回位与 MCP 服务（MIT License） |
+| **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** | [`v0.4.0`](https://github.com/linxi27667/agent-mcu-flow/releases/tag/v0.4.0) · `MCU Firmware & RTOS` | **跨芯片单片机全流程与 HIL 平台**｜`pin-audit` 双向防漂移、`rtos-audit`（FreeRTOS 堆与 `FromISR`/NVIC 优先级校验）、`rtt-audit`（对接 `Pyqt_Rtt_Viewer` JSONL 崩溃分析）、`BSP-APP-TASK` 分层门禁与纯 C11 状态机单测（**23 CLI / 22 MCP / `74/74` pytest & 5-Job CI**） |
+| **[agent-solidworks-flow](https://github.com/linxi27667/agent-solidworks-flow)** | [`v0.3.0`](https://github.com/linxi27667/agent-solidworks-flow/releases/tag/v0.3.0) · `CAD & Mechanical DFM` | **SolidWorks 2020–2026 & EDA 机电协同平台**｜`eda_bridge`（PCB 包络编译外壳/DXF）、钣金折弯吨位 & 激光报价、装配孔同心度审计（`audit-mates`）、工艺感知 DFM、零 CDN HTML+SVG 工程报告与 **30 工具 MCP**（**`30/30` pytest & 双平台 CI**） |
+| **[agent-browser-bridge](https://github.com/linxi27667/agent-browser-bridge)** | [`v0.10.1`](https://github.com/linxi27667/agent-browser-bridge/releases/tag/v0.10.1) · `Browser & Desktop CDP` | **跨浏览器与桌面统一自动化底座**｜Edge/Chrome 专用 Profile 桥接、单端口多标签并发、`agent.cjs` 统一入口、Windows 桌面 UIA/托盘唤醒、`14ms` 光标回位、焦点抢占重拾与 MCP 服务（MIT License，**`191` 项单测通过**） |
 | **[agent-wechat-flow](https://github.com/linxi27667/agent-wechat-flow)** | [`v3.0.1`](https://github.com/linxi27667/agent-wechat-flow/releases/tag/v3.0.1) · `CLI-First IM Engine` | **微信 & 企微本地只读数据引擎（Fork 深度二开）**｜4-DB + WAL 增量回放、零子进程快照复用、增量 FTS5、`im` 双源聚合简报与 `.git` 防泄露门禁（**`1508` 项离线单测通过 / 0 失败**） |
-| **[agent-mobile-auto](https://github.com/linxi27667/agent-mobile-auto)** | [`v0.3.0`](https://github.com/linxi27667/agent-mobile-auto/releases/tag/v0.3.0) · `Android & iOS Device` | **跨平台移动真机自动化底座**｜Android `u2/ADB` + iOS `WDA/pmd3`、L1/L2 紧凑快照、SoM 视觉标注、无副作用环回 Daemon、共享 MCP `SessionPool` 与零视频 Scrcpy 控制套接字（**17 工具 MCP**） |
+| **[agent-mobile-auto](https://github.com/linxi27667/agent-mobile-auto)** | [`v0.4.0`](https://github.com/linxi27667/agent-mobile-auto/releases/tag/v0.4.0) · `Android & iOS Device` | **跨平台移动真机自动化底座**｜Android `u2/ADB` + iOS `WDA/pmd3`、UI 快照 Diff 与确定性断言引擎、Android Logcat 崩溃/ANR 审计、回放脚本编译器、环回 Daemon 与 **20 工具 MCP**（**`35/35` pytest**） |
 | **[agent-desktop](https://github.com/linxi27667/agent-desktop)** | `Rust` · `Windows UIA Fork` | **Windows 原生 UIA 批处理增强分支**｜基于 `vercel-labs/agent-desktop` 增强 `--stdin` 批量执行与 Windows 窗口探针加固 |
 | **[agent-motion-video](https://github.com/linxi27667/agent-motion-video)** | [`v1.3.0`](https://github.com/linxi27667/agent-motion-video/releases/tag/v1.3.0) · `Deterministic Video` | **代码驱动 30/60fps 演示视频引擎**｜HTML5 Canvas + Headless Chromium/Edge 确定性渲染、词级同步教程、音轨预览与可复用 3D/可视编排工具 |
 
