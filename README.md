@@ -2,7 +2,7 @@
 
 **Embedded Software & AIoT Systems Engineer** · `STM32 / ESP32 / MSPM0` · `FreeRTOS` · `4-Layer Industrial PCB` · `AI-Native Engineering`
 
-专注 **MCU/RTOS 工业控制与 AIoT 智能硬件**，具备从 **原理图/四层工业 PCB 硬件协同 → 裸机/FreeRTOS 固件 → 4G/MQTT 云端 → Android 跨端 App** 的全链路独立交付能力；同时自研开源 **`agent-*` 软硬件与跨端工程自动化七件套**，并维护 **Obsidian 人机共读工程知识库**，把芯片手册约束、EMC 降额、寄存器真值、PCB 八门禁与自动化验收固化为机器可执行规范。
+专注 **MCU/RTOS 工业控制与 AIoT 智能硬件**，具备从 **原理图/四层工业 PCB 硬件协同 → 裸机/FreeRTOS 固件 → 4G/MQTT 云端 → Android 跨端 App** 的全链路独立交付能力；同时自研开源 **`agent-*` 软硬件与跨端工程自动化套件**，并维护 **Obsidian 人机共读工程知识库**，把芯片手册约束、EMC 降额、寄存器真值、PCB 八门禁与自动化验收固化为机器可执行规范。
 
 - 📍 **Location**: Guangzhou, China
 - 🎓 **Education**: B.Eng. in Internet of Things Engineering, Guangzhou College of Commerce (Class of 2027)
@@ -18,7 +18,7 @@
 
 | Directory | Topic Filter | Focus | Representative Repos |
 | :--- | :--- | :--- | :--- |
-| **`01-Agent/`** | [`topic:cat-agent`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-agent&type=repositories) | AI-Native 工程自动化与跨端底座 | `agent-eda-flow` · `agent-mcu-flow` · `agent-solidworks-flow` · `agent-browser-bridge` · `agent-mobile-auto` · `agent-desktop` · `agent-motion-video` |
+| **`01-Agent/`** | [`topic:cat-agent`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-agent&type=repositories) | AI-Native 工程自动化与跨端底座 | `agent-eda-flow` · `agent-mcu-flow` · `agent-solidworks-flow` · `agent-browser-bridge` · `agent-wechat-flow` · `agent-mobile-auto` · `agent-desktop` · `agent-motion-video` |
 | **`02-Embedded/`** | [`topic:cat-embedded`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-embedded&type=repositories) | MCU / RTOS / AIoT 完整系统 | `xiaozhi_p4` · `garden` · `esp_mosicrokey` · `Mspm0_Track_Car` · `Mcu_Bsp_Toolkit` |
 | **`03-Tools/`** | [`topic:cat-tools`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-tools&type=repositories) | 嵌入式调试上位机与桌面效率工具 | `Pyqt_Rtt_Viewer` · `LexiGlass` |
 | **`04-Lab-Demo/`** | [`topic:cat-lab`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-lab&type=repositories) | 早期实验、UI 模拟器与单模块归档（Archived） | `Esp32p4_Lvgl_Demo` · `Lvgl_Smarthome_Sim` · `Stm32g431_Freertos_Lab` 等 10 仓 |
@@ -32,55 +32,58 @@
 | **MCU & RTOS** | `C / C++` · `STM32F407 / F103 / G431 / H743` · `ESP32-P4 / S3 / C6` · `MSPM0` · `CH32V (RISC-V)` · `FreeRTOS` · `BSP-APP-TASK` 三层解耦架构 · 非阻塞状态机 · `ELF32` 栈水位门禁 |
 | **Hardware, Schematic & EMC** | `EasyEDA Pro (嘉立创 EDA)` · 四层工业控制板 PCB（`160×120 mm` / `454` 器件 / 双轮 `0-DRC` 定版） · `24V` 三级浪涌防护（PPTC/MOV/TVS） · 光耦输入 / P-MOS 高边电磁阀 / 220VAC 继电器爬电隔离 · RS485/CAN 接口防护 · `50Ω` 零残桩射频微带线 · 示波器 / J-Link / RTT / 贴片焊接返修 |
 | **Bus, Protocol & GUI** | `UART+DMA+RingBuffer` · `RS485 / RMII Ethernet / NFC (PN532)` · `SPI / I2C / I2S / SDIO` · `MQTT (QoS1 幂等 / 二进制帧)` · `4G Cat.1/GNSS` · 自定义 `CRC16` 主从帧 · `LVGL 9` · `MIPI-DSI/CSI` |
-| **Cloud, App & AI-Native** | `Vue/H5 + Capacitor (Android Java 原生插件)` · `Node.js` · `ASP.NET Core` · `SQL Server / SQLite` · **开源 `agent-*` 七件套** · **Obsidian 工程知识库（257+ 篇系统知识 / 26+ 份规则 / 30 个 Skills）** · `MCP Server` |
+| **Cloud, App & AI-Native** | `Vue/H5 + Capacitor (Android Java 原生插件)` · `Node.js` · `ASP.NET Core` · `SQL Server / SQLite` · **开源 `agent-*` 工程自动化套件** · **Obsidian 工程知识库** · `MCP Server` |
 
 ---
 
-## 🛠️ `agent-*` AI-Native Engineering Suite（自研开源自动化七件套）
+## 🛠️ `agent-*` AI-Native Engineering Suite（自研开源工程自动化矩阵）
 
-> 打通 **硬件原理图与四层 PCB 签核 → 机械结构 CAD/DFM → 单片机寄存器与 HIL 闭环 → Web / 桌面 / 移动真机 → 代码驱动演示视频** 的全栈确定性 Agent 执行底座（均原生支持 CLI 与 MCP）：
+> 打通 **硬件原理图与四/六层 PCB 签核 ↔ 机械结构 CAD/DFM ↔ 单片机固件与 HIL 闭环 ↔ 浏览器 / 微信 / 桌面 / 移动真机 ↔ 代码驱动演示视频** 的全栈确定性 Agent 执行底座（均原生支持 CLI，硬件三件套支持免外部依赖 stdio MCP）：
 
 ```mermaid
 flowchart LR
-    EDA["agent-eda-flow v0.8<br/>.eprj3 · SI/PI · 6-Gate EMC<br/>33-Tool MCP"]
-    CAD["agent-solidworks-flow<br/>SolidWorks 2020-2026<br/>STEP/DXF · DFM · 24 MCP"]
-    MCU["agent-mcu-flow v0.2<br/>STM32 / ESP32 / MSPM0<br/>SVD · ELF32 Stack · HIL"]
-    WEB["agent-browser-bridge<br/>v0.8 · CDP · @ref Lease"]
-    MOB["agent-mobile-auto<br/>v0.3 · u2 / WDA · SoM"]
-    WIN["agent-desktop<br/>Rust Windows UIA"]
-    VID["agent-motion-video<br/>30/60fps Canvas<br/>TTS & BGM Sync"]
+    EDA["agent-eda-flow v3.10.0<br/>.eprj3 · LVS/SPICE · 50 CLI / 53 MCP"]
+    CAD["agent-solidworks-flow v0.2.0<br/>SolidWorks · EDA Bridge · 27 MCP"]
+    MCU["agent-mcu-flow v0.3.0<br/>Pin Contract · Dual-Build · 21 CLI / 20 MCP"]
+    WEB["agent-browser-bridge v0.10.0<br/>Edge/Chrome CDP · Desktop UIA"]
+    WX["agent-wechat-flow v3.0.1<br/>WAL/FTS Read-Only · wx/wecom/im"]
+    MOB["agent-mobile-auto v0.3.0<br/>u2/WDA · Scrcpy Socket · 17 MCP"]
+    WIN["agent-desktop<br/>Windows UIA Batch Fork"]
+    VID["agent-motion-video v1.3.0<br/>30/60fps Canvas · TTS & BGM"]
 
-    EDA -->|"hardware_spec.json<br/>C11 board_pins.h"| MCU
-    EDA <-->|"Enclosure / Mounting"| CAD
-    MCU -->|"Cloud / Web E2E"| WEB
+    EDA -->|"hardware_spec.json<br/>BOARD_PINS_SPEC_SHA256"| MCU
+    EDA -->|"export_mechanical_envelope()"| CAD
+    MCU -->|"Web / Portal E2E"| WEB
     MCU -->|"Companion App"| MOB
-    WEB <-->|"Unified CLI & MCP"| WIN
+    WEB <-->|"Desktop Adapter"| WIN
+    WEB -->|"Session / Digest"| WX
     WEB -->|"Demo Capture"| VID
 ```
 
-| Repository | Layer | Key Capabilities & Verified Metrics |
+| Repository | Release & Stack | Key Capabilities & Verified Metrics |
 | :--- | :--- | :--- |
-| **[agent-eda-flow](https://github.com/linxi27667/agent-eda-flow)** | `Hardware EDA & EMC` | **嘉立创 EDA 专业版全栈硬件工程引擎**（`v0.8.0`）｜原生 `.eprj3` 零依赖引擎、17 套叠层 SI/PI、约束自动布局布线（100 分 DRC）、Gerber/BOM/CPL 四源物理签核（24 变异体 100% 召回）、六重 EMC 门禁、显微接触表与 **33 工具 MCP** |
-| **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** | `MCU Firmware & HIL` | **跨芯片单片机全流程与 HIL 平台**（`v0.2.0`）｜`targets/` 多芯片插件（`STM32 / ESP32 / MSPM0 / CH32V`）、CubeMX 事务回滚、零依赖 `CMSIS-SVD` + `CPUID`/ESP32 崩溃解码、`ELF32` 栈水位门禁、纯 C11 零堆状态机主机单测与带安全锁 HIL（**17 CLI / 16 MCP / 56 单测 & 5-Job CI 全绿**） |
-| **[agent-solidworks-flow](https://github.com/linxi27667/agent-solidworks-flow)** | `CAD & Mechanical DFM` | **SolidWorks 2020-2026 统一 AI Agent 平台**｜STA COM 工作线程与弹窗守卫、无假成功校验回滚、闭环 OLE 索引、无头 STEP/DXF 审计去重、参数化机械积木块、DFM 规则与 **24 工具零依赖 MCP** |
-| **[agent-browser-bridge](https://github.com/linxi27667/agent-browser-bridge)** | `Browser & Desktop CDP` | **跨浏览器与桌面统一自动化底座**（`v0.8.0`）｜专用 Profile 身份校验、混合 `@ref` 语义快照、多 Agent 标签租约防冲突与增量 Diff（**132 项单测通过**） |
-| **[agent-mobile-auto](https://github.com/linxi27667/agent-mobile-auto)** | `Android & iOS Device` | **跨平台移动真机自动化底座**（`v0.3.0`）｜Android `u2/ADB` + iOS `WDA/pmd3`、L1/L2 紧凑快照、SoM 视觉标注、`ego-lite` 语义定位、Code-First `exec` 与热连接 Daemon（**17 工具 MCP**） |
-| **[agent-desktop](https://github.com/linxi27667/agent-desktop)** | `Windows Native UIA` | **Rust 原生受控 Windows 桌面自动化引擎**｜原生 UIA 读写分离、非阻塞窗口恢复与单进程原子批量执行（**245 项集成测试通过**） |
-| **[agent-motion-video](https://github.com/linxi27667/agent-motion-video)** | `Deterministic Video` | **代码驱动 30/60fps 产品演示视频引擎**｜HTML5 Canvas + Headless Chromium/Edge 确定性渲染、播音级 TTS 节奏控制与节拍同步 BGM 自动闪避 |
+| **[agent-eda-flow](https://github.com/linxi27667/agent-eda-flow)** | [`v3.10.0`](https://github.com/linxi27667/agent-eda-flow/releases/tag/v3.10.0) · `Hardware EDA & EMC` | **嘉立创 EDA 专业版全栈硬件工程引擎**｜原生 `.eprj3` 引擎、4L/6L 全链路签核、RS-274X 独立实铜 LVS、受控 `ngspice` 仿真、`BOARD_PINS_SPEC_SHA256` 双向引脚契约、`export_mechanical_envelope()`、专业版伴生 `.eext` 与 **50 CLI / 53 工具 MCP** |
+| **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** | [`v0.3.0`](https://github.com/linxi27667/agent-mcu-flow/releases/tag/v0.3.0) · `MCU Firmware & HIL` | **跨芯片单片机全流程与 HIL 平台**｜双向 `pin-audit` 防漂移、`build-sync`、`repo-hygiene`、`.ioc` DMA/FreeRTOS 审计、GNU/Keil `.map` DMA SRAM 门禁、`stm32-cubemx-dual` 脚手架与纯 C11 状态机单测（**21 CLI / 20 MCP / `66/66` pytest & 5-Job CI 全绿**） |
+| **[agent-solidworks-flow](https://github.com/linxi27667/agent-solidworks-flow)** | [`v0.2.0`](https://github.com/linxi27667/agent-solidworks-flow/releases/tag/v0.2.0) · `CAD & Mechanical DFM` | **SolidWorks 2020–2026 & EDA 机电协同平台**｜`eda_bridge`（PCB 包络直接编译外壳/VBA/CadQuery/DXF）、工艺感知 DFM（钣金折弯孔距/CNC/3D 打印/M2–M16）、离线 STEP 干涉间隙 & BOM 一致性审计、10 类工业积木与 **27 工具 MCP**（**`22/22` pytest & 双平台 CI**） |
+| **[agent-browser-bridge](https://github.com/linxi27667/agent-browser-bridge)** | [`v0.10.0`](https://github.com/linxi27667/agent-browser-bridge/releases/tag/v0.10.0) · `Browser & Desktop CDP` | **跨浏览器与桌面统一自动化底座**｜Edge/Chrome 专用 Profile 桥接、单端口多标签并发、`agent.cjs` 统一入口、Windows 桌面 UIA/托盘唤醒、`14ms` 光标回位与 MCP 服务（MIT License） |
+| **[agent-wechat-flow](https://github.com/linxi27667/agent-wechat-flow)** | [`v3.0.1`](https://github.com/linxi27667/agent-wechat-flow/releases/tag/v3.0.1) · `CLI-First IM Engine` | **微信 & 企微本地只读数据引擎（Fork 深度二开）**｜4-DB + WAL 增量回放、零子进程快照复用、增量 FTS5、`im` 双源聚合简报与 `.git` 防泄露门禁（**`1508` 项离线单测通过 / 0 失败**） |
+| **[agent-mobile-auto](https://github.com/linxi27667/agent-mobile-auto)** | [`v0.3.0`](https://github.com/linxi27667/agent-mobile-auto/releases/tag/v0.3.0) · `Android & iOS Device` | **跨平台移动真机自动化底座**｜Android `u2/ADB` + iOS `WDA/pmd3`、L1/L2 紧凑快照、SoM 视觉标注、无副作用环回 Daemon、共享 MCP `SessionPool` 与零视频 Scrcpy 控制套接字（**17 工具 MCP**） |
+| **[agent-desktop](https://github.com/linxi27667/agent-desktop)** | `Rust` · `Windows UIA Fork` | **Windows 原生 UIA 批处理增强分支**｜基于 `vercel-labs/agent-desktop` 增强 `--stdin` 批量执行与 Windows 窗口探针加固 |
+| **[agent-motion-video](https://github.com/linxi27667/agent-motion-video)** | [`v1.3.0`](https://github.com/linxi27667/agent-motion-video/releases/tag/v1.3.0) · `Deterministic Video` | **代码驱动 30/60fps 演示视频引擎**｜HTML5 Canvas + Headless Chromium/Edge 确定性渲染、词级同步教程、音轨预览与可复用 3D/可视编排工具 |
 
 ---
 
 ## 🚀 Flagship Embedded & Desktop Projects（嵌入式系统与工具代表作）
 
-| Project | Stack | Highlights |
+| Project | Stack & Release | Highlights |
 | :--- | :--- | :--- |
 | **[xiaozhi_p4](https://github.com/linxi27667/xiaozhi_p4)** | `ESP32-P4/C6/S3` `LVGL 9` `MCP` `ESP-DL` | **全国大学生嵌入式竞赛二等奖**（队长）｜P4 触控中控 + C6 无线协处理（SDIO）+ 三层 S3 分布式节点；MCP 受约束工具调用、1024×600 面板、二进制 MQTT 协议与并发 DMA 内存峰值治理 |
 | **[garden](https://github.com/linxi27667/garden)** | `ESP32-S3` `MQTT` `MCP` `3D Twin` | **「云亭智联」AIoT 智慧庭院**｜主从协同控制、从机本地火灾熔断安全闭环、语音/MCP 联动与 Android 3D 数字孪生 |
-| **[esp_mosicrokey](https://github.com/linxi27667/esp_mosicrokey)** | `ESP32-S31` `Lua` `LVGL` `AI` | **MosiCrokey 双 AI 掌上终端固件**｜集成小智语音、ESPClaw、受限沙箱 Lua 游戏运行环境与 LVGL 交互界面 |
-| **[Mspm0_Track_Car](https://github.com/linxi27667/Mspm0_Track_Car)** | `MSPM0G3507` `PID` `ESP-01S` `Python` | **5ms 实时闭环循迹系统**｜灰度位置环 + 编码器速度双环 PID、电机安全输出闸门与 Wi-Fi 远程实时调参上位机 |
-| **[Mcu_Bsp_Toolkit](https://github.com/linxi27667/Mcu_Bsp_Toolkit)** | `C` `STM32` `MSPM0` `FreeRTOS` | **`BSP-APP-TASK` 三层分离嵌入式实践库**｜驱动层与原子业务层完全解耦，仅替换顶层即可在裸机时标切片与 FreeRTOS 任务间无痛切换 |
-| **[Pyqt_Rtt_Viewer](https://github.com/linxi27667/Pyqt_Rtt_Viewer)** | `Python` `PyQt5` `PyOCD` `SEGGER RTT` | **独立 ARM Cortex-M SEGGER RTT 主机查看器**｜脱离官方 J-Link 工具，经 PyOCD 支持 DAPLink / ST-Link 读写 RTT 环形缓冲、彩色日志与实时波形 |
-| **[LexiGlass](https://github.com/linxi27667/LexiGlass)** | `Rust` `Tauri v2` `JavaScript` | **琉璃记桌面效率工具**｜基于 Rust + Tauri v2 的现代毛玻璃全能记忆软件与大屏角落悬浮「随手记」气泡窗 |
+| **[esp_mosicrokey](https://github.com/linxi27667/esp_mosicrokey)** | `ESP32-S31` `Lua` `LVGL` `MIT` | **MosiCrokey 双 AI 掌上终端固件**｜集成小智语音、ESPClaw、受限沙箱 Lua 游戏运行环境、LVGL 交互界面与硬件板级契约验证 |
+| **[Mspm0_Track_Car](https://github.com/linxi27667/Mspm0_Track_Car)** | `MSPM0G3507` `PID` `ESP-01S` `MIT` | **5ms 实时闭环循迹系统**｜灰度位置环 + 编码器速度双环 PID、电机安全输出闸门与 Wi-Fi 远程实时调参上位机 |
+| **[Mcu_Bsp_Toolkit](https://github.com/linxi27667/Mcu_Bsp_Toolkit)** | [`v2.0.0`](https://github.com/linxi27667/Mcu_Bsp_Toolkit/releases/tag/v2.0.0) · `Pure C` `STM32` `MSPM0` | **`BSP-APP-TASK` 三层分离纯 C 嵌入式驱动库**｜原内置 `RTTView` 已独立升级为 `Pyqt_Rtt_Viewer v2.0.0`；驱动与原子业务层完全解耦，自带 23 路纯 C 模块 `gcc -fsyntax-only` 与头文件守卫 CI |
+| **[Pyqt_Rtt_Viewer](https://github.com/linxi27667/Pyqt_Rtt_Viewer)** | [`v2.0.0`](https://github.com/linxi27667/Pyqt_Rtt_Viewer/releases/tag/v2.0.0) · `PyQt5` `WebUSB` `CLI` | **多探针 ARM/RISC-V SEGGER RTT 桌面 + Web + 无头 CLI 调试平台**｜支持 J-Link / ST-Link / DAPLink (`pyocd`) / OpenOCD、CMSIS-SVD 外设树、SWO/ITM 跟踪、FreeRTOS 栈分析与 `rtt-viewer-cli` 无头解析（**`33/33` pytest & 双平台 CI**） |
+| **[LexiGlass](https://github.com/linxi27667/LexiGlass)** | [`v0.2.0`](https://github.com/linxi27667/LexiGlass/releases/tag/v0.2.0) · `Rust` `Tauri v2` `MIT` | **琉璃记桌面效率工具**｜Rust + Tauri v2 毛玻璃记忆工作台（SM-2 算法）与角落悬浮「随手记」气泡窗，支持可配置 Obsidian CET-4/CET-6 双词库同步与 Rust 单元测试（**`8/8 cargo test`**） |
 
 ### 🏭 Industrial Control & Enterprise Delivery（工业控制与企业交付实践 · 商业项目未开源）
 
