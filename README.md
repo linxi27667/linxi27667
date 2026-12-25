@@ -18,8 +18,8 @@
 
 | Directory | Topic Filter | Focus | Representative Repos |
 | :--- | :--- | :--- | :--- |
-| **`01-Agent/`** | [`topic:cat-agent`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-agent&type=repositories) | AI-Native 工程自动化与跨端底座 | `agent-eda-flow` · `agent-mcu-flow` · `agent-solidworks-flow` · `agent-browser-bridge` · `agent-wechat-flow` · `agent-mobile-auto` · `agent-desktop` · `agent-motion-video` |
-| **`02-Embedded/`** | [`topic:cat-embedded`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-embedded&type=repositories) | MCU / RTOS / AIoT 完整系统 | `xiaozhi_p4` · `garden` · `esp_mosicrokey` · `Mspm0_Track_Car` · `Mcu_Bsp_Toolkit` |
+| **`01-Agent/`** | [`topic:cat-agent`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-agent&type=repositories) | AI-Native 工程自动化与跨端底座 | `agent-eda-flow` · `agent-mcu-flow` · `agent-solidworks-flow` · `agent-pilot` · `agent-wechat-flow` · `agent-mobile-auto` · `agent-desktop` · `agent-motion-video` · `agent-sci-media` · `agent-csi-sense` |
+| **`02-Embedded/`** | [`topic:cat-embedded`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-embedded&type=repositories) | MCU / RTOS / AIoT 完整系统 | `xiaozhi_p4` · `garden` · `esp_mosicrokey` · `Mspm0_Track_Car` · `Mcu_Bsp_Toolkit` · `agent-csi-sense` |
 | **`03-Tools/`** | [`topic:cat-tools`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-tools&type=repositories) | 嵌入式调试上位机与桌面效率工具 | `Pyqt_Rtt_Viewer` · `LexiGlass` |
 | **`04-Lab-Demo/`** | [`topic:cat-lab`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-lab&type=repositories) | 早期实验、UI 模拟器与单模块归档（Archived） | `Esp32p4_Lvgl_Demo` · `Lvgl_Smarthome_Sim` · `Stm32g431_Freertos_Lab` 等 10 仓 |
 
@@ -38,38 +38,44 @@
 
 ## 🛠️ `agent-*` AI-Native Engineering Suite（自研开源工程自动化矩阵）
 
-> 打通 **硬件原理图与四/六层 PCB 签核 ↔ 机械结构 CAD/DFM ↔ 单片机固件与 HIL 闭环 ↔ 浏览器 / 微信 / 桌面 / 移动真机 ↔ 代码驱动演示视频** 的全栈确定性 Agent 执行底座（均原生支持 CLI，硬件三件套支持免外部依赖 stdio MCP）：
+> 打通 **硬件原理图与四/六层 PCB 签核 ↔ 机械结构 CAD/DFM ↔ 单片机固件与六后端 HIL 闭环 ↔ Wi-Fi CSI 空间感知 ↔ 浏览器 / 站点 / 微信 / 桌面 / 移动真机 ↔ 科研配图与代码驱动视频** 的全栈确定性 Agent 执行底座（均原生支持 CLI，绝大多数内置免重依赖 stdio MCP）：
 
 ```mermaid
 flowchart LR
     EDA["agent-eda-flow v3.10.0<br/>.eprj3 · LVS/SPICE · 50 CLI / 53 MCP"]
     CAD["agent-solidworks-flow v0.3.0<br/>SolidWorks · EDA Bridge · SheetMetal · 30 MCP"]
-    MCU["agent-mcu-flow v0.4.0<br/>Pin Contract · FreeRTOS/RTT · 23 CLI / 22 MCP"]
-    WEB["agent-browser-bridge v0.10.1<br/>Edge/Chrome CDP · Desktop UIA"]
+    MCU["agent-mcu-flow v0.6.0<br/>6-Backend HIL (probe-rs/virtual/velxio) · 29 CLI / 28 MCP"]
+    CSI["agent-csi-sense v0.1.0<br/>Wi-Fi CSI · ADR-018/081 · 7 CLI / 5 MCP"]
+    WEB["agent-pilot v0.10.1 (main@3f41348)<br/>CDP · 9 Site Adapters · Ego HUD · 21 MCP"]
     WX["agent-wechat-flow v3.0.1<br/>WAL/FTS Read-Only · wx/wecom/im"]
     MOB["agent-mobile-auto v0.4.0<br/>Assertions · Logcat · 20 MCP"]
     WIN["agent-desktop<br/>Windows UIA Batch Fork"]
-    VID["agent-motion-video v1.3.0<br/>30/60fps Canvas · TTS & BGM"]
+    SCI["agent-sci-media v0.1.0<br/>Super-Res · SVG Diagrams · 8 CLI / 8 MCP"]
+    VID["agent-motion-video v1.3.0 (main@68bd94a)<br/>Launch · Native Video · Blender 3D · 16 Recipes"]
 
     EDA -->|"hardware_spec.json<br/>BOARD_PINS_SPEC_SHA256"| MCU
     EDA -->|"export_mechanical_envelope()"| CAD
+    CSI -->|"ADR-018/081 · ESP32 Bridge"| MCU
     MCU -->|"Web / Portal E2E"| WEB
     MCU -->|"Companion App"| MOB
     WEB <-->|"Desktop Adapter"| WIN
     WEB -->|"Session / Digest"| WX
     WEB -->|"Demo Capture"| VID
+    SCI -->|"Figures & SVG Assets"| VID
 ```
 
 | Repository | Release & Stack | Key Capabilities & Verified Metrics |
 | :--- | :--- | :--- |
 | **[agent-eda-flow](https://github.com/linxi27667/agent-eda-flow)** | [`v3.10.0`](https://github.com/linxi27667/agent-eda-flow/releases/tag/v3.10.0) · `Hardware EDA & EMC` | **嘉立创 EDA 专业版全栈硬件工程引擎**｜原生 `.eprj3` 引擎、4L/6L 全链路签核、RS-274X 独立实铜 LVS、受控 `ngspice` 仿真、`BOARD_PINS_SPEC_SHA256` 双向引脚契约、`export_mechanical_envelope()`、专业版伴生 `.eext` 与 **50 CLI / 53 工具 MCP** |
-| **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** | [`v0.4.0`](https://github.com/linxi27667/agent-mcu-flow/releases/tag/v0.4.0) · `MCU Firmware & RTOS` | **跨芯片单片机全流程与 HIL 平台**｜`pin-audit` 双向防漂移、`rtos-audit`（FreeRTOS 堆与 `FromISR`/NVIC 优先级校验）、`rtt-audit`（对接 `Pyqt_Rtt_Viewer` JSONL 崩溃分析）、`BSP-APP-TASK` 分层门禁与纯 C11 状态机单测（**23 CLI / 22 MCP / `74/74` pytest & 5-Job CI**） |
+| **[agent-mcu-flow](https://github.com/linxi27667/agent-mcu-flow)** | [`v0.6.0`](https://github.com/linxi27667/agent-mcu-flow/tree/v0.6.0) · `MCU Firmware & HIL` | **跨芯片单片机全流程与六后端 HIL 平台**｜原生 `probe-rs` 后端、离线 `virtual` 与可选外部 `velxio` 双模式虚拟 HIL（严格标 `hardware_verified: false`）、`probe-rs / jlink / openocd / pyocd / virtual / velxio` 统一切换；`pin-audit` 防漂移、`rtos-audit`、`rtt-audit`（对接 `Pyqt_Rtt_Viewer v2.0` JSONL）、`build-sync` 与 `BSP-APP-TASK` 门禁（**29 CLI / 28 MCP / `90/90` pytest & 4-Job CI**） |
 | **[agent-solidworks-flow](https://github.com/linxi27667/agent-solidworks-flow)** | [`v0.3.0`](https://github.com/linxi27667/agent-solidworks-flow/releases/tag/v0.3.0) · `CAD & Mechanical DFM` | **SolidWorks 2020–2026 & EDA 机电协同平台**｜`eda_bridge`（PCB 包络编译外壳/DXF）、钣金折弯吨位 & 激光报价、装配孔同心度审计（`audit-mates`）、工艺感知 DFM、零 CDN HTML+SVG 工程报告与 **30 工具 MCP**（**`30/30` pytest & 双平台 CI**） |
-| **[agent-browser-bridge](https://github.com/linxi27667/agent-browser-bridge)** | [`v0.10.1`](https://github.com/linxi27667/agent-browser-bridge/releases/tag/v0.10.1) · `Browser & Desktop CDP` | **跨浏览器与桌面统一自动化底座**｜Edge/Chrome 专用 Profile 桥接、单端口多标签并发、`agent.cjs` 统一入口、Windows 桌面 UIA/托盘唤醒、`14ms` 光标回位、焦点抢占重拾与 MCP 服务（MIT License，**`191` 项单测通过**） |
+| **[agent-pilot](https://github.com/linxi27667/agent-pilot)** | [`v0.10.1`](https://github.com/linxi27667/agent-pilot/releases/tag/v0.10.1) · `main@3f41348` · `CDP & Site Adapters` | **跨端副驾驶自动化底座（原 `agent-browser-bridge`）**｜零抢焦多标签 Edge/Chrome CDP、单端口并发、Windows UIA/托盘唤醒、`14ms` 光标回位、原生 Ego HUD（`WDA_EXCLUDEFROMCAPTURE`）与人机抢占熔断；新增零新增 npm 依赖 `lib/sites/` **9 个站点适配器**（`web`/`bilibili`/`github`/`intel`/`feed`/`hackernews`/`v2ex`/`docs`/`session-example`）、CJK HTML→MD 与 CDP 会话模板（MIT License，**21 MCP**，核心/站点 **`195/197`** 通过 / `2` 跳过、OCR 套件 **`20/21`** 通过） |
 | **[agent-wechat-flow](https://github.com/linxi27667/agent-wechat-flow)** | [`v3.0.1`](https://github.com/linxi27667/agent-wechat-flow/releases/tag/v3.0.1) · `CLI-First IM Engine` | **微信 & 企微本地只读数据引擎（Fork 深度二开）**｜4-DB + WAL 增量回放、零子进程快照复用、增量 FTS5、`im` 双源聚合简报与 `.git` 防泄露门禁（**`1508` 项离线单测通过 / 0 失败**） |
 | **[agent-mobile-auto](https://github.com/linxi27667/agent-mobile-auto)** | [`v0.4.0`](https://github.com/linxi27667/agent-mobile-auto/releases/tag/v0.4.0) · `Android & iOS Device` | **跨平台移动真机自动化底座**｜Android `u2/ADB` + iOS `WDA/pmd3`、UI 快照 Diff 与确定性断言引擎、Android Logcat 崩溃/ANR 审计、回放脚本编译器、环回 Daemon 与 **20 工具 MCP**（**`35/35` pytest**） |
 | **[agent-desktop](https://github.com/linxi27667/agent-desktop)** | `Rust` · `Windows UIA Fork` | **Windows 原生 UIA 批处理增强分支**｜基于 `vercel-labs/agent-desktop` 增强 `--stdin` 批量执行与 Windows 窗口探针加固 |
-| **[agent-motion-video](https://github.com/linxi27667/agent-motion-video)** | [`v1.3.0`](https://github.com/linxi27667/agent-motion-video/releases/tag/v1.3.0) · `Deterministic Video` | **代码驱动 30/60fps 演示视频引擎**｜HTML5 Canvas + Headless Chromium/Edge 确定性渲染、词级同步教程、音轨预览与可复用 3D/可视编排工具 |
+| **[agent-motion-video](https://github.com/linxi27667/agent-motion-video)** | [`v1.3.0`](https://github.com/linxi27667/agent-motion-video/releases/tag/v1.3.0) · `main@68bd94a` · `Deterministic Video` | **代码驱动 30/60fps 演示与发布会视频引擎**｜HTML5 Canvas + Headless Chromium/Edge 确定性渲染、词级同步教程与音轨预览；`main` 新增原生 `scene.video` 视频轨、`launch` 满屏发布模式与跨幕转场、Blender 3D 棚拍桥（`render-3d`），并融合 `video-use` 剪辑原语、`rea-video` 逆向拆解、`video-shotcraft` **16 套** 镜头配方与可选本地 `voicebox` TTS 适配（MIT，**`61/61` pytest**） |
+| **[agent-sci-media](https://github.com/linxi27667/agent-sci-media)** | `v0.1.0` · `main@37631f6` · `Scientific Figures` | **科研图片超分去模糊、矢量图与只读体检工具**｜多后端自动路由（`realesrgan-ncnn-vulkan` → PyTorch `Real-ESRGAN` → OpenCV → Pillow/NumPy 经典去卷积，严格标注 `is_ai_super_resolution`）、**4 套** 出版级 HTML/SVG/PNG 矢量模板、只读论文配图 DPI/清晰度体检（`audit`）与环境诊断（`doctor`）（MIT，**8 CLI / 8 MCP / `23/23` pytest**） |
+| **[agent-csi-sense](https://github.com/linxi27667/agent-csi-sense)** | `v0.1.0` · `main@63de06b` · `Wi-Fi CSI Sensing` | **Wi-Fi CSI 空间感知与生命体征原型底座**｜ADR-018/110 与 ADR-081（CRC32）协议编解码、Hampel/EMA/IIR 滤波管线、存在（施密特滞回）/ 呼吸 / 心率（谐波抑制）/ 跌倒（静止确认）与异常告警、UDP/串口/回放/仿真统一接口，面向 ESP32-S3/P4 与 `Esp32_Yinling_Care`（严格标注 `data_source` 与 `clinical_grade: false`，MIT，**7 CLI / 5 MCP / `27/27` pytest**） |
 
 ---
 
