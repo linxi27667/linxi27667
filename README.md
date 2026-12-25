@@ -18,7 +18,7 @@
 
 | Directory | Topic Filter | Focus | Representative Repos |
 | :--- | :--- | :--- | :--- |
-| **`01-Agent/`** | [`topic:cat-agent`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-agent&type=repositories) | AI-Native 工程自动化与跨端底座 | `agent-eda-flow` · `agent-mcu-flow` · `agent-solidworks-flow` · `agent-pilot` · `agent-wechat-flow` · `agent-mobile-auto` · `agent-desktop` · `agent-motion-video` · `agent-sci-media` · `agent-csi-sense` |
+| **`01-Agent/`** | [`topic:cat-agent`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-agent&type=repositories) | AI-Native 工程自动化与跨端底座 | `agent-eda-flow` · `agent-mcu-flow` · `agent-solidworks-flow` · `agent-re-flow` · `agent-pilot` · `agent-wechat-flow` · `agent-mobile-auto` · `agent-desktop` · `agent-motion-video` · `agent-sci-media` · `agent-csi-sense` |
 | **`02-Embedded/`** | [`topic:cat-embedded`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-embedded&type=repositories) | MCU / RTOS / AIoT 完整系统 | `xiaozhi_p4` · `garden` · `esp_mosicrokey` · `Mspm0_Track_Car` · `Mcu_Bsp_Toolkit` · `agent-csi-sense` |
 | **`03-Tools/`** | [`topic:cat-tools`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-tools&type=repositories) | 嵌入式调试上位机与桌面效率工具 | `Pyqt_Rtt_Viewer` · `LexiGlass` |
 | **`04-Lab-Demo/`** | [`topic:cat-lab`](https://github.com/search?q=user%3Alinxi27667+topic%3Acat-lab&type=repositories) | 早期实验、UI 模拟器与单模块归档（Archived） | `Esp32p4_Lvgl_Demo` · `Lvgl_Smarthome_Sim` · `Stm32g431_Freertos_Lab` 等 10 仓 |
@@ -46,6 +46,7 @@ flowchart LR
     CAD["agent-solidworks-flow v0.3.0<br/>SolidWorks · EDA Bridge · SheetMetal · 30 MCP"]
     MCU["agent-mcu-flow v0.6.0<br/>6-Backend HIL (probe-rs/virtual/velxio) · 29 CLI / 28 MCP"]
     CSI["agent-csi-sense v0.1.0<br/>Wi-Fi CSI · ADR-018/081 · 7 CLI / 5 MCP"]
+    RE["agent-re-flow v0.1.0<br/>REA Base · Firmware/PE/ELF/CRC · 18 MCP"]
     WEB["agent-pilot v0.10.1 (main@3f41348)<br/>CDP · 9 Site Adapters · Ego HUD · 21 MCP"]
     WX["agent-wechat-flow v3.0.1<br/>WAL/FTS Read-Only · wx/wecom/im"]
     MOB["agent-mobile-auto v0.4.0<br/>Assertions · Logcat · 20 MCP"]
@@ -56,6 +57,7 @@ flowchart LR
     EDA -->|"hardware_spec.json<br/>BOARD_PINS_SPEC_SHA256"| MCU
     EDA -->|"export_mechanical_envelope()"| CAD
     CSI -->|"ADR-018/081 · ESP32 Bridge"| MCU
+    RE -->|"re_hardware_hints.json"| MCU
     MCU -->|"Web / Portal E2E"| WEB
     MCU -->|"Companion App"| MOB
     WEB <-->|"Desktop Adapter"| WIN
@@ -76,6 +78,7 @@ flowchart LR
 | **[agent-motion-video](https://github.com/linxi27667/agent-motion-video)** | [`v1.3.0`](https://github.com/linxi27667/agent-motion-video/releases/tag/v1.3.0) · `main@68bd94a` · `Deterministic Video` | **代码驱动 30/60fps 演示与发布会视频引擎**｜HTML5 Canvas + Headless Chromium/Edge 确定性渲染、词级同步教程与音轨预览；`main` 新增原生 `scene.video` 视频轨、`launch` 满屏发布模式与跨幕转场、Blender 3D 棚拍桥（`render-3d`），并融合 `video-use` 剪辑原语、`rea-video` 逆向拆解、`video-shotcraft` **16 套** 镜头配方与可选本地 `voicebox` TTS 适配（MIT，**`61/61` pytest**） |
 | **[agent-sci-media](https://github.com/linxi27667/agent-sci-media)** | `v0.1.0` · `main@37631f6` · `Scientific Figures` | **科研图片超分去模糊、矢量图与只读体检工具**｜多后端自动路由（`realesrgan-ncnn-vulkan` → PyTorch `Real-ESRGAN` → OpenCV → Pillow/NumPy 经典去卷积，严格标注 `is_ai_super_resolution`）、**4 套** 出版级 HTML/SVG/PNG 矢量模板、只读论文配图 DPI/清晰度体检（`audit`）与环境诊断（`doctor`）（MIT，**8 CLI / 8 MCP / `23/23` pytest**） |
 | **[agent-csi-sense](https://github.com/linxi27667/agent-csi-sense)** | `v0.1.0` · `main@63de06b` · `Wi-Fi CSI Sensing` | **Wi-Fi CSI 空间感知与生命体征原型底座**｜ADR-018/110 与 ADR-081（CRC32）协议编解码、Hampel/EMA/IIR 滤波管线、存在（施密特滞回）/ 呼吸 / 心率（谐波抑制）/ 跌倒（静止确认）与异常告警、UDP/串口/回放/仿真统一接口，面向 ESP32-S3/P4 与 `Esp32_Yinling_Care`（严格标注 `data_source` 与 `clinical_grade: false`，MIT，**7 CLI / 5 MCP / `27/27` pytest**） |
+| **[agent-re-flow](https://github.com/linxi27667/agent-re-flow)** | [`v0.1.0`](https://github.com/linxi27667/agent-re-flow/releases/tag/v0.1.0) · `main@de215ca` · `Reverse Engineering` | **基于 `morluto/rea` 的低 Token 逆向工程与蓝队审计平台**｜将 REA 20 大工具族/214+ 命令封装为 **`7.01 KB`** 渐进式 Stdio MCP（较原版 1.83 MB 缩减 `267×`）；内置纯 Python 零依赖 PE/ELF/Mach-O/APK/ASAR/ARM Cortex-M/ESP-IDF/HEX/UF2 静态引擎、串口/USB/Modbus 11 种 CRC 推断与解析器脚手架、蓝队防逆向暴露评分、Evidence 账本/声明验证/差分重建核验与零 CDN HTML+SVG 报告（MIT，**18 MCP / `16/16` pytest**） |
 
 ---
 
